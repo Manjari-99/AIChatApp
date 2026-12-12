@@ -95,33 +95,8 @@ Enter a prompt (or type "quit" to exit): quit
 
 ```
 AIChatApp/
+├── .env               # Has the endpoints and deployment name
 ├── chat-app.py        # Synchronous, streaming chat loop
 ├── chat-async.py      # Asynchronous chat loop
 └── requirements.txt   # Python dependencies
 ```
-
-## Known limitations
-
-- **No conversation memory in `chat-app.py`.** `last_response_id` is reset to `None` inside the loop on every prompt, so each question is treated as a new conversation. `chat-async.py` keeps `last_response_id` outside the loop, so it does remember earlier turns. To fix the sync version, move `last_response_id = None` above the `while True:` loop.
-- **No streaming in `chat-async.py`.** It prints the reply only after the full response has arrived.
-- **Errors are printed as plain text.** Failures such as a bad endpoint or expired login are caught and printed without any retry logic.
-
-## Troubleshooting
-
-| Problem | What to check |
-|---|---|
-| Authentication errors | Run `az login` again, and confirm your account has access to the Azure resource. |
-| `404` or "deployment not found" | Check that `MODEL_DEPLOYMENT` matches the deployment name exactly. |
-| Connection or URL errors | Check that `AZURE_OPENAI_ENDPOINT` is the correct base URL for your resource. |
-| `ModuleNotFoundError` | Activate your virtual environment and run `pip install -r requirements.txt`. |
-
-## Roadmap
-
-- [ ] Fix conversation memory in `chat-app.py`
-- [ ] Add streaming to the async version
-- [ ] Make the system prompt configurable
-- [ ] Add a `.env.example` file
-
-## License
-
-Add a license of your choice (e.g. MIT).
